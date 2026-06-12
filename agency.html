@@ -1,0 +1,2080 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STUDIO — Креативное агентство</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        @font-face {
+            font-family: 'Bebas Neue';
+            font-display: swap;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --black: #0a0a0a;
+            --tan: #f0e6d3;
+            --red: #e8391c;
+            --orange: #ff5722;
+            --white: #ffffff;
+            --gray: #666;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--black);
+            color: var(--tan);
+            overflow-x: clip;
+        }
+
+        /* ===== PRELOADER ===== */
+        .preloader {
+            position: fixed;
+            inset: 0;
+            background: var(--black);
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.6s, visibility 0.6s;
+        }
+
+        .preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .preloader-ring {
+            width: 180px;
+            height: 180px;
+            position: relative;
+        }
+
+        .preloader-ring svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        .preloader-ring .track {
+            fill: none;
+            stroke: rgba(240, 230, 211, 0.08);
+            stroke-width: 2;
+        }
+
+        .preloader-ring .progress {
+            fill: none;
+            stroke: var(--red);
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-dasharray: 502;
+            stroke-dashoffset: 502;
+            transition: stroke-dashoffset 0.1s;
+        }
+
+        .preloader-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            width: 140px;
+        }
+
+        .preloader-phrase {
+            font-size: 0.75rem;
+            color: rgba(240, 230, 211, 0.5);
+            line-height: 1.4;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .preloader-logo {
+            font-family: 'Bebas Neue', Impact, sans-serif;
+            font-size: 1rem;
+            letter-spacing: 4px;
+            color: var(--red);
+            margin-top: 30px;
+            text-transform: uppercase;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-circles {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            transition: transform 0.3s ease-out;
+        }
+
+        .h-circle {
+            position: absolute;
+            border-radius: 50%;
+            border: 1.5px solid rgba(232, 57, 28, 0.25);
+        }
+
+        .h-circle:nth-child(1) {
+            width: 700px; height: 700px;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            border-style: dashed;
+            animation: spin 40s linear infinite;
+        }
+        .h-circle:nth-child(2) {
+            width: 500px; height: 500px;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            animation: spin 30s linear infinite reverse;
+        }
+
+        .h-circle.logo-ring {
+            width: 600px; height: 600px;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            border: 1.5px solid rgba(240, 230, 211, 0.12);
+            animation: spin 35s linear infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-logo-svg {
+            width: 800px;
+            height: 800px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.12;
+            pointer-events: none;
+        }
+
+        @keyframes counter-spin { to { transform: rotate(-360deg); } }
+        .h-circle:nth-child(3) {
+            width: 900px; height: 900px;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            border-style: dashed;
+            animation: spin 50s linear infinite;
+        }
+        .h-circle:nth-child(4) {
+            width: 1100px; height: 1100px;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            border: 1px solid rgba(232, 57, 28, 0.12);
+            animation: spin 60s linear infinite reverse;
+        }
+
+        @keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+        .hero-icon {
+            position: absolute;
+            color: var(--red);
+            opacity: 0.6;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .hero-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: var(--red);
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .hero-icon:nth-child(5) { top: 12%; left: 8%; animation-delay: 0s; }
+        .hero-icon:nth-child(6) { top: 8%; right: 12%; animation-delay: 0.8s; }
+        .hero-icon:nth-child(7) { bottom: 20%; left: 5%; animation-delay: 1.5s; }
+        .hero-icon:nth-child(8) { bottom: 15%; right: 8%; animation-delay: 0.3s; }
+        .hero-icon:nth-child(9) { top: 40%; left: 2%; animation-delay: 2s; }
+        .hero-icon:nth-child(10) { top: 35%; right: 3%; animation-delay: 1s; }
+        .hero-icon:nth-child(11) { bottom: 35%; left: 15%; animation-delay: 0.5s; }
+        .hero-icon:nth-child(12) { top: 60%; right: 15%; animation-delay: 1.8s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            transition: transform 0.3s ease-out;
+        }
+
+        .hero-label {
+            font-size: 0.85rem;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: rgba(240, 230, 211, 0.5);
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            font-family: 'Bebas Neue', Impact, sans-serif;
+            font-size: clamp(4rem, 12vw, 10rem);
+            line-height: 0.9;
+            letter-spacing: -3px;
+            text-transform: uppercase;
+            color: var(--tan);
+        }
+
+        .hero-title .red { color: var(--red); }
+
+        .hero-sub {
+            font-size: 1.1rem;
+            color: rgba(240, 230, 211, 0.5);
+            margin-top: 30px;
+            font-weight: 300;
+            max-width: 500px;
+            text-align: center;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: rgba(240, 230, 211, 0.3);
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, rgba(240, 230, 211, 0.3), transparent);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(8px); }
+        }
+
+        /* ===== FLAME DIVIDER ===== */
+        .flame-divider {
+            width: 100%;
+            height: 120px;
+            background: var(--red);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .flame-divider::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: -5%;
+            width: 110%;
+            height: 100%;
+            background:
+                radial-gradient(ellipse 80px 90px at 5% 0%, var(--black) 70%, transparent 71%),
+                radial-gradient(ellipse 60px 70px at 12% 0%, var(--black) 70%, transparent 71%),
+                radial-gradient(ellipse 90px 100px at 22% 0%, var(--black) 70%, transparent 71%),
+                radial-gradient(ellipse 50px 60px at 30% 0%, var(--black) 70%, transparent 71%),
+                radial-gradient(ellipse 75px 85px at 40% 0%, var(--black) 70%, transparent 71%),
+                radial-gradient(ellipse 65px 75px at 50% 0%, var(--black) 70%, transparent 71%),
+                radial-gradient(ellipse 85px 95px at 60% 0%, var(--black) 70%, transparent 71%),
+                radial-gradient(ellipse 55px 65px at 70% 0%, var(--black) 70%, transparent 71%),
+                radial-gradient(ellipse 70px 80px at 80% 0%, var(--black) 70%, transparent 71%),
+                radial-gradient(ellipse 95px 105px at 90% 0%, var(--black) 70%, transparent 71%),
+                radial-gradient(ellipse 60px 70px at 98% 0%, var(--black) 70%, transparent 71%);
+        }
+
+        /* ===== SERVICES ===== */
+        .services {
+            background: var(--red);
+            padding: 60px 0 40px;
+        }
+
+        .services-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .services-header h2 {
+            font-family: 'Bebas Neue', Impact, sans-serif;
+            font-size: clamp(2rem, 6vw, 4rem);
+            letter-spacing: -2px;
+            text-transform: uppercase;
+            color: var(--tan);
+            line-height: 0.95;
+        }
+
+        .services-header p {
+            color: rgba(240, 230, 211, 0.7);
+            font-size: 0.9rem;
+            margin-top: 10px;
+            font-weight: 300;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-block {
+            border: 1px solid rgba(0, 0, 0, 0.15);
+            padding: 28px 22px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s;
+            cursor: pointer;
+        }
+
+        .service-block::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--black);
+            transform: scaleY(0);
+            transform-origin: bottom;
+            transition: transform 0.4s ease;
+        }
+
+        .service-block:hover::before { transform: scaleY(1); }
+
+        .service-block:hover { color: var(--tan); }
+
+        .service-icon {
+            position: relative;
+            z-index: 1;
+            width: 40px;
+            height: 40px;
+            background: rgba(0, 0, 0, 0.15);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+            transition: all 0.4s;
+        }
+
+        .service-block:hover .service-icon {
+            background: var(--red);
+        }
+
+        .service-icon svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--tan);
+        }
+
+        .service-num {
+            position: relative;
+            z-index: 1;
+            font-family: 'Bebas Neue', Impact, sans-serif;
+            font-size: 0.75rem;
+            color: rgba(240, 230, 211, 0.5);
+            letter-spacing: 2px;
+            margin-bottom: 6px;
+            transition: color 0.4s;
+        }
+
+        .service-block:hover .service-num { color: var(--tan); }
+
+        .service-name {
+            position: relative;
+            z-index: 1;
+            font-family: 'Bebas Neue', Impact, sans-serif;
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            transition: color 0.4s;
+            color: var(--tan);
+        }
+
+        .service-desc {
+            position: relative;
+            z-index: 1;
+            font-size: 0.75rem;
+            line-height: 1.5;
+            color: rgba(240, 230, 211, 0.6);
+            transition: color 0.4s;
+        }
+
+        .service-arrow {
+            position: relative;
+            z-index: 1;
+            display: none;
+            margin-top: 20px;
+        }
+
+        .service-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 24px;
+            background: var(--orange);
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: background 0.3s, transform 0.2s;
+            position: relative;
+            z-index: 2;
+        }
+
+        .service-link:hover {
+            background: #e64a19;
+            transform: scale(1.05);
+        }
+
+        .service-block:hover .service-arrow { display: block; }
+
+        .service-actions {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            gap: 16px;
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .service-block:hover .service-actions {
+            border-top-color: rgba(240, 230, 211, 0.1);
+        }
+
+        /* ===== WORKS ===== */
+        .works-marquee {
+            overflow: visible;
+            padding: 40px 0;
+        }
+
+        .works-marquee-track {
+            display: flex;
+            gap: 20px;
+            width: max-content;
+            animation: marquee-works 40s linear infinite;
+        }
+
+        .works-marquee-track:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes marquee-works {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .work-reel {
+            width: 200px;
+            height: 356px;
+            border-radius: 14px;
+            overflow: hidden;
+            position: relative;
+            flex-shrink: 0;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s, filter 0.3s;
+            border: 1px solid rgba(255, 87, 34, 0.4);
+        }
+
+        .works-marquee-track:hover .work-reel:not(:hover) {
+            filter: brightness(0.4);
+        }
+
+        .work-reel:hover {
+            transform: scale(1.25);
+            z-index: 10;
+            box-shadow: 0 0 20px rgba(255, 87, 34, 0.6), 0 0 40px rgba(255, 87, 34, 0.3), 0 0 60px rgba(255, 87, 34, 0.15);
+        }
+
+        .work-reel-thumb {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .work-reel-gradient {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 50%;
+            background: linear-gradient(to top, rgba(10, 10, 10, 0.9) 0%, transparent 100%);
+        }
+
+        .work-reel-tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            padding: 4px 10px;
+            background: rgba(10, 10, 10, 0.6);
+            backdrop-filter: blur(8px);
+            border-radius: 8px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .work-reel-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 16px;
+        }
+
+        .work-reel-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #fff;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .work-reel-author {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .work-reel-author svg {
+            width: 12px;
+            height: 12px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+        }
+
+        .work-reel-play {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.5);
+            opacity: 0;
+            transition: opacity 0.3s, transform 0.3s;
+            z-index: 5;
+        }
+
+        .work-reel-play svg {
+            width: 32px;
+            height: 32px;
+            fill: #fff;
+        }
+
+        .work-reel:hover .work-reel-play {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        /* ===== HORIZONTAL WORKS ===== */
+        .horizontal-works {
+            overflow: hidden;
+        }
+
+        .horizontal-works-track {
+            display: flex;
+            gap: 20px;
+            width: max-content;
+            animation: marquee-reverse 80s linear infinite;
+        }
+
+        .horizontal-works-track:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes marquee-reverse {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0); }
+        }
+
+        .horizontal-work-card {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            flex-shrink: 0;
+            border: 1px solid rgba(255, 87, 34, 0.4);
+            transition: box-shadow 0.3s, filter 0.3s;
+        }
+
+        .horizontal-works-track:hover .horizontal-work-card:not(:hover) {
+            filter: brightness(0.4);
+        }
+
+        .horizontal-work-card:hover {
+            box-shadow: 0 0 20px rgba(255, 87, 34, 0.6), 0 0 40px rgba(255, 87, 34, 0.3), 0 0 60px rgba(255, 87, 34, 0.15);
+        }
+
+        .horizontal-work-video {
+            position: relative;
+            width: 800px;
+            aspect-ratio: 16/9;
+        }
+
+        .horizontal-work-video video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .horizontal-work-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(10, 10, 10, 0.9) 0%, transparent 60%);
+        }
+
+        .horizontal-work-info {
+            position: absolute;
+            top: 0;
+            left: 0;
+            padding: 20px 24px;
+        }
+
+        .horizontal-work-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(10, 10, 10, 0.6);
+            backdrop-filter: blur(8px);
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .horizontal-work-title {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            padding: 0 24px 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #fff;
+            text-transform: uppercase;
+        }
+
+        /* ===== TEAM ===== */
+        .team-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .team-card {
+            width: 260px;
+            height: 460px;
+            perspective: 1000px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .team-card.main {
+            width: 300px;
+            height: 520px;
+            z-index: 2;
+        }
+
+        .team-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .team-card:hover .team-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .team-card-front,
+        .team-card-back {
+            position: absolute;
+            inset: 0;
+            border-radius: 16px;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            overflow: hidden;
+        }
+
+        .team-card-front {
+            z-index: 2;
+        }
+
+        .team-card-back {
+            transform: rotateY(180deg);
+            z-index: 1;
+        }
+
+        .team-card-photo {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .team-card-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .team-card-photo::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 50%;
+            background: linear-gradient(to top, rgba(10, 10, 10, 0.95) 0%, rgba(10, 10, 10, 0.5) 50%, transparent 100%);
+        }
+
+        .team-card-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 24px;
+            z-index: 3;
+        }
+
+        .team-name {
+            font-family: 'Bebas Neue', Impact, sans-serif;
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+            color: var(--tan);
+        }
+
+        .team-card.main .team-name {
+            font-size: 1.6rem;
+        }
+
+        .team-role {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--red);
+        }
+
+        .team-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a1a, #111);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Bebas Neue', Impact, sans-serif;
+            font-size: 2rem;
+            color: rgba(240, 230, 211, 0.15);
+            letter-spacing: 4px;
+        }
+
+        .team-card-back {
+            background: linear-gradient(135deg, #141414, #1a1a1a);
+            border: 1px solid rgba(232, 57, 28, 0.3);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 30px 26px;
+        }
+
+        .team-circles {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .t-circle {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(232, 57, 28, 0.15);
+        }
+
+        .t-circle:nth-child(1) {
+            width: 500px; height: 500px;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            border-style: dashed;
+            animation: spin 35s linear infinite;
+        }
+        .t-circle:nth-child(2) {
+            width: 350px; height: 350px;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            border-style: dashed;
+            animation: spin 25s linear infinite reverse;
+        }
+        .t-circle:nth-child(3) {
+            width: 650px; height: 650px;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            animation: spin 45s linear infinite;
+        }
+
+        .team-back-name {
+            font-family: 'Bebas Neue', Impact, sans-serif;
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+            color: var(--tan);
+            margin-bottom: 4px;
+        }
+
+        .team-back-role {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--red);
+            margin-bottom: 16px;
+        }
+
+        .team-back-divider {
+            width: 30px;
+            height: 2px;
+            background: var(--red);
+            margin-bottom: 16px;
+        }
+
+        .team-card-back p {
+            font-size: 0.78rem;
+            color: rgba(240, 230, 211, 0.45);
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .team-card-back strong {
+            color: rgba(240, 230, 211, 0.7);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .team-handle {
+            font-size: 0.8rem;
+            color: var(--red);
+            letter-spacing: 1px;
+            margin-top: 12px;
+        }
+
+        @media (max-width: 900px) {
+            .team-row { flex-wrap: wrap; }
+            .team-card, .team-card.main { width: 260px; height: 420px; }
+        }
+
+        .service-action {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.75rem;
+            color: rgba(0, 0, 0, 0.35);
+            cursor: pointer;
+            transition: color 0.3s;
+            background: none;
+            border: none;
+            padding: 0;
+            font-family: inherit;
+        }
+
+        .service-block:hover .service-action {
+            color: rgba(240, 230, 211, 0.4);
+        }
+
+        .service-action:hover {
+            color: var(--red) !important;
+        }
+
+        .service-action.active {
+            color: var(--red) !important;
+        }
+
+        .service-action svg {
+            width: 16px;
+            height: 16px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .service-action.active svg {
+            fill: var(--red);
+            stroke: var(--red);
+        }
+
+        /* ===== TICKER ===== */
+        .ticker {
+            background: var(--black);
+            padding: 20px 0;
+            overflow: hidden;
+            border-top: 1px solid rgba(240, 230, 211, 0.08);
+            border-bottom: 1px solid rgba(240, 230, 211, 0.08);
+        }
+
+        .ticker-track {
+            display: flex;
+            gap: 40px;
+            animation: marquee 25s linear infinite;
+            width: max-content;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .ticker-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            white-space: nowrap;
+            font-family: 'Bebas Neue', Impact, sans-serif;
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(240, 230, 211, 0.25);
+        }
+
+        .ticker-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--red);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .ticker-icon {
+            color: var(--red);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            display: inline-flex;
+        }
+
+        .ticker-icon svg {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: var(--red);
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* ===== CTA SECTION ===== */
+        .cta-section {
+            padding: 120px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-globe {
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            border: 1px solid rgba(240, 230, 211, 0.08);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        .cta-globe::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 1px solid rgba(240, 230, 211, 0.05);
+            transform: rotateX(60deg);
+        }
+
+        .cta-globe::after {
+            content: '';
+            position: absolute;
+            inset: 40px;
+            border-radius: 50%;
+            border: 1px solid rgba(240, 230, 211, 0.04);
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-content h2 {
+            font-family: 'Bebas Neue', Impact, sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            letter-spacing: -1px;
+            text-transform: uppercase;
+            line-height: 1;
+            margin-bottom: 24px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-content .red { color: var(--red); }
+
+        .cta-content p {
+            color: rgba(240, 230, 211, 0.5);
+            font-size: 1.05rem;
+            max-width: 450px;
+            margin: 0 auto 40px;
+            line-height: 1.7;
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 48px;
+            background: var(--tan);
+            color: var(--black);
+            font-size: 1rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+            border: 2px solid var(--tan);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .cta-btn:hover {
+            background: transparent;
+            color: var(--tan);
+        }
+
+        .cta-btn svg { width: 18px; height: 18px; fill: currentColor; transition: transform 0.3s; }
+        .cta-btn:hover svg { transform: translateX(4px); }
+
+        /* ===== FAQ ===== */
+        .faq {
+            padding: 100px 0;
+            border-top: 1px solid rgba(240, 230, 211, 0.08);
+        }
+
+        .faq h2 {
+            font-family: 'Bebas Neue', Impact, sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            margin-bottom: 60px;
+            color: var(--red);
+        }
+
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid rgba(240, 230, 211, 0.08);
+        }
+
+        .faq-q {
+            padding: 24px 0;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: color 0.3s;
+        }
+
+        .faq-q:hover { color: var(--red); }
+
+        .faq-q .icon {
+            font-size: 1.6rem;
+            color: var(--red);
+            transition: transform 0.3s;
+            flex-shrink: 0;
+            margin-left: 16px;
+        }
+
+        .faq-item.open .faq-q .icon { transform: rotate(45deg); }
+
+        .faq-a {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.3s;
+            font-size: 0.92rem;
+            line-height: 1.8;
+            color: rgba(240, 230, 211, 0.5);
+        }
+
+        .faq-item.open .faq-a {
+            max-height: 300px;
+            padding-bottom: 24px;
+        }
+
+        .faq-a a { color: var(--red); text-decoration: underline; }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            padding: 60px 0 40px;
+            text-align: center;
+            border-top: 1px solid rgba(240, 230, 211, 0.08);
+        }
+
+        .footer-logo {
+            font-family: 'Bebas Neue', Impact, sans-serif;
+            font-size: 2.5rem;
+            letter-spacing: -1px;
+            margin-bottom: 16px;
+        }
+
+        .footer-logo .red { color: var(--red); }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: rgba(240, 230, 211, 0.4);
+            text-decoration: none;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover { color: var(--red); }
+
+        .footer-copy {
+            color: rgba(240, 230, 211, 0.2);
+            font-size: 0.75rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 600px) {
+            .services-grid { grid-template-columns: 1fr; }
+            .service-block { padding: 36px 24px; }
+            .cta-globe { width: 300px; height: 300px; }
+        }
+
+        /* ===== FADE IN ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s, transform 0.7s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== WAVE DIVIDER ===== */
+        .wave-divider {
+            width: 100%;
+            height: 60px;
+            background: var(--red);
+            position: relative;
+        }
+
+        .wave-divider::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background: var(--black);
+            clip-path: polygon(
+                0% 100%, 100% 100%, 100% 40%,
+                98% 45%, 96% 38%, 94% 44%, 92% 36%,
+                90% 42%, 88% 35%, 86% 41%, 84% 34%,
+                82% 40%, 80% 33%, 78% 39%, 76% 32%,
+                74% 38%, 72% 31%, 70% 37%, 68% 30%,
+                66% 36%, 64% 29%, 62% 35%, 60% 28%,
+                58% 34%, 56% 27%, 54% 33%, 52% 26%,
+                50% 32%, 48% 25%, 46% 31%, 44% 24%,
+                42% 30%, 40% 23%, 38% 29%, 36% 22%,
+                34% 28%, 32% 21%, 30% 27%, 28% 20%,
+                26% 26%, 24% 19%, 22% 25%, 20% 18%,
+                18% 24%, 16% 17%, 14% 23%, 12% 16%,
+                10% 22%, 8% 15%, 6% 21%, 4% 14%,
+                2% 20%, 0% 13%
+            );
+        }
+
+        .ticker-2 { border-top: none; }
+    </style>
+</head>
+<body>
+
+<div class="preloader" id="preloader">
+    <div class="preloader-ring">
+        <svg viewBox="0 0 180 180">
+            <circle class="track" cx="90" cy="90" r="80"/>
+            <circle class="progress" id="loaderProgress" cx="90" cy="90" r="80"/>
+        </svg>
+        <div class="preloader-text">
+            <div class="preloader-phrase" id="loaderPhrase"></div>
+        </div>
+    </div>
+    <div class="preloader-logo">Parfinenko Studio</div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-circles">
+        <div class="h-circle"></div>
+        <div class="h-circle logo-ring"></div>
+        <div class="h-circle"></div>
+        <div class="h-circle"></div>
+        <div class="hero-icon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
+        <div class="hero-icon"><svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg></div>
+        <div class="hero-icon"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg></div>
+        <div class="hero-icon"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></div>
+        <div class="hero-icon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
+        <div class="hero-icon"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg></div>
+        <div class="hero-icon"><svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg></div>
+        <div class="hero-icon"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></div>
+    </div>
+    <div class="hero-content">
+        <p class="hero-label">Креативное агентство<br>Parfinenko Studio</p>
+        <h1 class="hero-title">
+            Создаем<br><span class="red">контент</span><br>будущего
+        </h1>
+        <p class="hero-sub">UGC, AI, VFX, анимация, видеопродакшн и веб-разработка. Превращаем идеи в вирусный контент.</p>
+    </div>
+    <div class="scroll-indicator">
+        <div class="scroll-line"></div>
+        scroll
+    </div>
+</section>
+
+<!-- FLAME DIVIDER -->
+<div class="flame-divider"></div>
+
+<!-- SERVICES -->
+<section class="services">
+    <div class="services-header">
+        <h2 class="fade-in">Что мы делаем</h2>
+        <p class="fade-in">Полный цикл контент-продакшна</p>
+    </div>
+
+    <div class="services-grid">
+        <div class="service-block fade-in">
+            <div class="service-icon">
+                <svg viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
+            </div>
+            <div class="service-num">01</div>
+            <div class="service-name">UGC</div>
+            <div class="service-desc">Пользовательский контент, который конвертирует. Берём реальных людей и превращаем их в рекламу, которой доверяют.</div>
+            <div class="service-arrow"><a href="https://t.me/xPARFINENKOx" target="_blank" class="service-link">Связь</a></div>
+        </div>
+
+        <div class="service-block fade-in">
+            <div class="service-icon">
+                <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+            </div>
+            <div class="service-num">02</div>
+            <div class="service-name">AI</div>
+            <div class="service-desc">Генеративный контент на базе искусственного интеллекта. От идей до готовых роликов — быстрее и дешевле.</div>
+            <div class="service-arrow"><a href="https://t.me/xPARFINENKOx" target="_blank" class="service-link">Связь</a></div>
+        </div>
+
+        <div class="service-block fade-in">
+            <div class="service-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            </div>
+            <div class="service-num">03</div>
+            <div class="service-name">VFX</div>
+            <div class="service-desc">Визуальные эффекты мирового уровня. Композитинг, моушн-дизайн, CGI — делаем невозможное реальным.</div>
+            <div class="service-arrow"><a href="https://t.me/xPARFINENKOx" target="_blank" class="service-link">Связь</a></div>
+        </div>
+
+        <div class="service-block fade-in">
+            <div class="service-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 22c5.52 0 10-4.48 10-10S17.52 2 12 2 2 6.48 2 12s4.48 10 10 10zm1-17.93c3.94.49 7 3.85 7 7.93s-3.05 7.44-7 7.93V4.07z"/></svg>
+            </div>
+            <div class="service-num">04</div>
+            <div class="service-name">Мультики</div>
+            <div class="service-desc">2D и 3D анимация для любых задач. От коротких рилзов до полнометражных мультфильмов с уникальным стилем.</div>
+            <div class="service-arrow"><a href="https://t.me/xPARFINENKOx" target="_blank" class="service-link">Связь</a></div>
+        </div>
+
+        <div class="service-block fade-in">
+            <div class="service-icon">
+                <svg viewBox="0 0 24 24"><path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z"/></svg>
+            </div>
+            <div class="service-num">05</div>
+            <div class="service-name">Продуктовые ролики</div>
+            <div class="service-desc">Демонстрация продукта в лучшем свете. Кинематографичная съёмка, макро, 3D-визуализация и пост-продакшн.</div>
+            <div class="service-arrow"><a href="https://t.me/xPARFINENKOx" target="_blank" class="service-link">Связь</a></div>
+        </div>
+
+        <div class="service-block fade-in">
+            <div class="service-icon">
+                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/></svg>
+            </div>
+            <div class="service-num">06</div>
+            <div class="service-name">Сайты</div>
+            <div class="service-desc">Лендинги, интернет-магазины, веб-приложения. Современный дизайн, быстрая загрузка, высокая конверсия.</div>
+            <div class="service-arrow"><a href="https://t.me/xPARFINENKOx" target="_blank" class="service-link">Связь</a></div>
+        </div>
+    </div>
+</section>
+
+<!-- WORKS -->
+<section class="works" style="background: var(--black); padding: 80px 0 40px;">
+    <div class="container">
+        <div class="services-header">
+            <h2 class="fade-in">Примеры работ</h2>
+            <p class="fade-in">Каждый проект — это история, которую нельзя не заметить</p>
+        </div>
+
+        <div class="works-category fade-in" style="text-align: center; margin-bottom: 40px;">
+            <span style="font-family: 'Bebas Neue', Impact, sans-serif; font-size: 3rem; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: var(--red);">ИИ-контент</span>
+        </div>
+    </div>
+
+    <div class="works-marquee">
+        <div class="works-marquee-track">
+            <div class="work-reel">
+                <video class="work-reel-thumb" src="img/thermos.mp4" muted loop playsinline></video>
+                <div class="work-reel-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+                <div class="work-reel-gradient"></div>
+                <div class="work-reel-tag">Продуктовый</div>
+                <div class="work-reel-info">
+                    <div class="work-reel-title">Thermos</div>
+                </div>
+            </div>
+
+            <div class="work-reel">
+                <video class="work-reel-thumb" src="img/speedramp.mp4" muted loop playsinline></video>
+                <div class="work-reel-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+                <div class="work-reel-gradient"></div>
+                <div class="work-reel-tag">ВИРУСНОЕ</div>
+                <div class="work-reel-info">
+                    <div class="work-reel-title">SPEEDRAMP</div>
+                </div>
+            </div>
+
+            <div class="work-reel">
+                <video class="work-reel-thumb" src="img/nike.mp4" muted loop playsinline></video>
+                <div class="work-reel-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+                <div class="work-reel-gradient"></div>
+                <div class="work-reel-tag">ПРОДУКТОВЫЙ РОЛИК</div>
+                <div class="work-reel-info">
+                    <div class="work-reel-title">Nike</div>
+                </div>
+            </div>
+
+            <div class="work-reel">
+                <video class="work-reel-thumb" src="img/collector.mp4" muted loop playsinline></video>
+                <div class="work-reel-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+                <div class="work-reel-gradient"></div>
+                <div class="work-reel-tag">Развлекательный</div>
+                <div class="work-reel-info">
+                    <div class="work-reel-title">Коллектор</div>
+                </div>
+            </div>
+
+            <div class="work-reel">
+                <video class="work-reel-thumb" src="img/yandex.mp4" muted loop playsinline></video>
+                <div class="work-reel-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+                <div class="work-reel-gradient"></div>
+                <div class="work-reel-tag">Мультик</div>
+                <div class="work-reel-info">
+                    <div class="work-reel-title">Яндекс</div>
+                </div>
+            </div>
+
+            <div class="work-reel">
+                <video class="work-reel-thumb" src="img/vpn.mp4" muted loop playsinline></video>
+                <div class="work-reel-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+                <div class="work-reel-gradient"></div>
+                <div class="work-reel-tag">Мультик</div>
+                <div class="work-reel-info">
+                    <div class="work-reel-title">Сервис</div>
+                </div>
+            </div>
+
+            <div class="work-reel">
+                <video class="work-reel-thumb" src="img/vans.mp4" muted loop playsinline></video>
+                <div class="work-reel-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+                <div class="work-reel-gradient"></div>
+                <div class="work-reel-tag">Развлекательный</div>
+                <div class="work-reel-info">
+                    <div class="work-reel-title">VANS</div>
+                </div>
+            </div>
+
+            <div class="work-reel">
+                <video class="work-reel-thumb" src="img/burton.mp4" muted loop playsinline></video>
+                <div class="work-reel-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+                <div class="work-reel-gradient"></div>
+                <div class="work-reel-tag">Продуктовый ролик</div>
+                <div class="work-reel-info">
+                    <div class="work-reel-title">Burton</div>
+                </div>
+            </div>
+
+            <div class="work-reel">
+                <video class="work-reel-thumb" src="img/rasteniya.mp4" muted loop playsinline></video>
+                <div class="work-reel-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+                <div class="work-reel-gradient"></div>
+                <div class="work-reel-tag">МУЛЬТИК</div>
+                <div class="work-reel-info">
+                    <div class="work-reel-title">РАСТЕНИЯ</div>
+                </div>
+            </div>
+
+            <div class="work-reel">
+                <video class="work-reel-thumb" src="img/thermos.mp4" muted loop playsinline></video>
+                <div class="work-reel-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+                <div class="work-reel-gradient"></div>
+                <div class="work-reel-tag">Продуктовый</div>
+                <div class="work-reel-info">
+                    <div class="work-reel-title">Thermos</div>
+                </div>
+            </div>
+
+            <div class="work-reel">
+                <video class="work-reel-thumb" src="img/speedramp.mp4" muted loop playsinline></video>
+                <div class="work-reel-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+                <div class="work-reel-gradient"></div>
+                <div class="work-reel-tag">ВИРУСНОЕ</div>
+                <div class="work-reel-info">
+                    <div class="work-reel-title">SPEEDRAMP</div>
+                </div>
+            </div>
+
+            <div class="work-reel">
+                <video class="work-reel-thumb" src="img/nike.mp4" muted loop playsinline></video>
+                <div class="work-reel-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+                <div class="work-reel-gradient"></div>
+                <div class="work-reel-tag">ПРОДУКТОВЫЙ РОЛИК</div>
+                <div class="work-reel-info">
+                    <div class="work-reel-title">Nike</div>
+                </div>
+            </div>
+
+            <div class="work-reel">
+                <video class="work-reel-thumb" src="img/collector.mp4" muted loop playsinline></video>
+                <div class="work-reel-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+                <div class="work-reel-gradient"></div>
+                <div class="work-reel-tag">Развлекательный</div>
+                <div class="work-reel-info">
+                    <div class="work-reel-title">Коллектор</div>
+                </div>
+            </div>
+
+            <div class="work-reel">
+                <video class="work-reel-thumb" src="img/yandex.mp4" muted loop playsinline></video>
+                <div class="work-reel-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+                <div class="work-reel-gradient"></div>
+                <div class="work-reel-tag">Мультик</div>
+                <div class="work-reel-info">
+                    <div class="work-reel-title">Яндекс</div>
+                </div>
+            </div>
+
+            <div class="work-reel">
+                <video class="work-reel-thumb" src="img/vpn.mp4" muted loop playsinline></video>
+                <div class="work-reel-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+                <div class="work-reel-gradient"></div>
+                <div class="work-reel-tag">Мультик</div>
+                <div class="work-reel-info">
+                    <div class="work-reel-title">Сервис</div>
+                </div>
+            </div>
+
+            <div class="work-reel">
+                <video class="work-reel-thumb" src="img/vans.mp4" muted loop playsinline></video>
+                <div class="work-reel-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+                <div class="work-reel-gradient"></div>
+                <div class="work-reel-tag">Развлекательный</div>
+                <div class="work-reel-info">
+                    <div class="work-reel-title">VANS</div>
+                </div>
+            </div>
+
+            <div class="work-reel">
+                <video class="work-reel-thumb" src="img/burton.mp4" muted loop playsinline></video>
+                <div class="work-reel-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+                <div class="work-reel-gradient"></div>
+                <div class="work-reel-tag">Продуктовый ролик</div>
+                <div class="work-reel-info">
+                    <div class="work-reel-title">Burton</div>
+                </div>
+            </div>
+
+            <div class="work-reel">
+                <video class="work-reel-thumb" src="img/rasteniya.mp4" muted loop playsinline></video>
+                <div class="work-reel-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+                <div class="work-reel-gradient"></div>
+                <div class="work-reel-tag">МУЛЬТИК</div>
+                <div class="work-reel-info">
+                    <div class="work-reel-title">РАСТЕНИЯ</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HORIZONTAL WORKS -->
+<section class="horizontal-works" style="background: var(--black); padding: 40px 0 80px;">
+    <div class="horizontal-works-track">
+        <div class="horizontal-work-card">
+            <div class="horizontal-work-video">
+                <video src="img/tes6.mp4" muted loop playsinline></video>
+                <div class="horizontal-work-overlay"></div>
+            </div>
+            <div class="horizontal-work-info">
+                <div class="horizontal-work-tag">Трейлеры/кино</div>
+            </div>
+            <div class="horizontal-work-title">TES VI</div>
+        </div>
+
+        <div class="horizontal-work-card">
+            <div class="horizontal-work-video">
+                <video src="img/thermos-h.mp4" muted loop playsinline></video>
+                <div class="horizontal-work-overlay"></div>
+            </div>
+            <div class="horizontal-work-info">
+                <div class="horizontal-work-tag">Продуктовый ролик</div>
+            </div>
+            <div class="horizontal-work-title">Thermos</div>
+        </div>
+
+        <div class="horizontal-work-card">
+            <div class="horizontal-work-video">
+                <video src="img/gta-h.mp4" muted loop playsinline></video>
+                <div class="horizontal-work-overlay"></div>
+            </div>
+            <div class="horizontal-work-info">
+                <div class="horizontal-work-tag">Трейлеры/кино</div>
+            </div>
+            <div class="horizontal-work-title">GTA</div>
+        </div>
+
+        <div class="horizontal-work-card">
+            <div class="horizontal-work-video">
+                <video src="img/chronicles.mp4" muted loop playsinline></video>
+                <div class="horizontal-work-overlay"></div>
+            </div>
+            <div class="horizontal-work-info">
+                <div class="horizontal-work-tag">Трейлеры/кино</div>
+            </div>
+            <div class="horizontal-work-title">Хроники пустоты</div>
+        </div>
+
+        <div class="horizontal-work-card">
+            <div class="horizontal-work-video">
+                <video src="img/chronicles-echo.mp4" muted loop playsinline></video>
+                <div class="horizontal-work-overlay"></div>
+            </div>
+            <div class="horizontal-work-info">
+                <div class="horizontal-work-tag">Трейлеры/кино</div>
+            </div>
+            <div class="horizontal-work-title">Хроники пустоты: Эхо</div>
+        </div>
+
+        <div class="horizontal-work-card">
+            <div class="horizontal-work-video">
+                <video src="img/seedance.mp4" muted loop playsinline></video>
+                <div class="horizontal-work-overlay"></div>
+            </div>
+            <div class="horizontal-work-info">
+                <div class="horizontal-work-tag">Разное</div>
+            </div>
+            <div class="horizontal-work-title">Каждый день</div>
+        </div>
+
+        <div class="horizontal-work-card">
+            <div class="horizontal-work-video">
+                <video src="img/tes6.mp4" muted loop playsinline></video>
+                <div class="horizontal-work-overlay"></div>
+            </div>
+            <div class="horizontal-work-info">
+                <div class="horizontal-work-tag">Трейлеры/кино</div>
+            </div>
+            <div class="horizontal-work-title">TES VI</div>
+        </div>
+
+        <div class="horizontal-work-card">
+            <div class="horizontal-work-video">
+                <video src="img/thermos-h.mp4" muted loop playsinline></video>
+                <div class="horizontal-work-overlay"></div>
+            </div>
+            <div class="horizontal-work-info">
+                <div class="horizontal-work-tag">Продуктовый ролик</div>
+            </div>
+            <div class="horizontal-work-title">Thermos</div>
+        </div>
+
+        <div class="horizontal-work-card">
+            <div class="horizontal-work-video">
+                <video src="img/gta-h.mp4" muted loop playsinline></video>
+                <div class="horizontal-work-overlay"></div>
+            </div>
+            <div class="horizontal-work-info">
+                <div class="horizontal-work-tag">Трейлеры/кино</div>
+            </div>
+            <div class="horizontal-work-title">GTA</div>
+        </div>
+
+        <div class="horizontal-work-card">
+            <div class="horizontal-work-video">
+                <video src="img/chronicles.mp4" muted loop playsinline></video>
+                <div class="horizontal-work-overlay"></div>
+            </div>
+            <div class="horizontal-work-info">
+                <div class="horizontal-work-tag">Трейлеры/кино</div>
+            </div>
+            <div class="horizontal-work-title">Хроники пустоты</div>
+        </div>
+
+        <div class="horizontal-work-card">
+            <div class="horizontal-work-video">
+                <video src="img/chronicles-echo.mp4" muted loop playsinline></video>
+                <div class="horizontal-work-overlay"></div>
+            </div>
+            <div class="horizontal-work-info">
+                <div class="horizontal-work-tag">Трейлеры/кино</div>
+            </div>
+            <div class="horizontal-work-title">Хроники пустоты: Эхо</div>
+        </div>
+
+        <div class="horizontal-work-card">
+            <div class="horizontal-work-video">
+                <video src="img/seedance.mp4" muted loop playsinline></video>
+                <div class="horizontal-work-overlay"></div>
+            </div>
+            <div class="horizontal-work-info">
+                <div class="horizontal-work-tag">Разное</div>
+            </div>
+            <div class="horizontal-work-title">Каждый день</div>
+        </div>
+    </div>
+</section>
+
+<!-- BRANDS -->
+<section class="brands" style="background: var(--black); padding: 60px 0; border-top: 1px solid rgba(240, 230, 211, 0.08); border-bottom: 1px solid rgba(240, 230, 211, 0.08);">
+    <div class="container">
+        <div style="text-align: center; margin-bottom: 30px;">
+            <span style="font-family: 'Bebas Neue', Impact, sans-serif; font-size: 2rem; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: var(--orange);">С нами работают</span>
+        </div>
+        <div class="brands-logos" style="display: flex; align-items: center; justify-content: center; gap: 50px; flex-wrap: wrap; opacity: 0.8;">
+            <div style="width: 120px; height: 60px; display: flex; align-items: center; justify-content: center;"><img src="img/logo-dolce-milk.png" alt="Dolce Milk" style="max-width: 100%; max-height: 100%; object-fit: contain; filter: brightness(0) invert(1);"></div>
+            <div style="width: 120px; height: 60px; display: flex; align-items: center; justify-content: center;"><img src="img/logo-5.png" alt="Купибилет" style="max-width: 100%; max-height: 100%; object-fit: contain; filter: brightness(0) invert(1);"></div>
+            <div style="width: 120px; height: 60px; display: flex; align-items: center; justify-content: center;"><img src="img/logo-7.png" alt="Haier" style="max-width: 100%; max-height: 100%; object-fit: contain; filter: brightness(0) invert(1);"></div>
+            <div style="width: 120px; height: 60px; display: flex; align-items: center; justify-content: center;"><img src="img/logo-tck.png" alt="TCK" style="max-width: 100%; max-height: 100%; object-fit: contain; filter: brightness(0) invert(1);"></div>
+            <div style="width: 120px; height: 60px; display: flex; align-items: center; justify-content: center;"><img src="img/logo-sky.png" alt="Прав Бюро" style="max-width: 100%; max-height: 100%; object-fit: contain; filter: brightness(0) invert(1);"></div>
+            <div style="width: 120px; height: 60px; display: flex; align-items: center; justify-content: center;"><img src="img/logo-senor.png" alt="Сеньор Денёр" style="max-width: 100%; max-height: 100%; object-fit: contain; filter: brightness(0) invert(1);"></div>
+        </div>
+    </div>
+</section>
+
+<!-- TEAM -->
+<section class="team-section" style="background: var(--black); padding: 60px 0 100px; position: relative; overflow: hidden;">
+    <div class="team-circles">
+        <div class="t-circle"></div>
+        <div class="t-circle"></div>
+        <div class="t-circle"></div>
+    </div>
+    <div class="container">
+        <div class="services-header" style="margin-bottom: 40px;">
+            <h2 class="fade-in" style="font-size: clamp(2rem, 6vw, 4rem);">Наша команда</h2>
+            <p class="fade-in">Три человека, которые делают невозможное</p>
+        </div>
+
+        <div class="team-row">
+            <div class="team-card fade-in">
+                <div class="team-card-inner">
+                    <div class="team-card-front">
+                        <div class="team-card-photo">
+                            <img src="img/tanya.jpg" alt="Таня Наумова">
+                        </div>
+                        <div class="team-card-info">
+                            <div class="team-name">Таня Наумова</div>
+                            <div class="team-role">Сценарий и идеи</div>
+                        </div>
+                    </div>
+                    <div class="team-card-back">
+                        <div class="team-back-name">Таня Наумова</div>
+                        <div class="team-back-role">Сценарий и идеи</div>
+                        <div class="team-back-divider"></div>
+                        <p><strong>Навыки:</strong> Сценарное мастерство, сторителлинг, копирайтинг, креативные концепции, брендинг</p>
+                        <p><strong>Работала с:</strong> коммерческие бренды, fashion-проекты, контент для соцсетей</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-card main fade-in">
+                <div class="team-card-inner">
+                    <div class="team-card-front">
+                        <div class="team-card-photo">
+                            <img src="img/stas.jpg" alt="Стас Парфиненко">
+                        </div>
+                        <div class="team-card-info">
+                            <div class="team-name">Стас Парфиненко</div>
+                            <div class="team-role">Основатель / AVTOR</div>
+                        </div>
+                    </div>
+                    <div class="team-card-back">
+                        <div class="team-back-name">Стас Парфиненко</div>
+                        <div class="team-back-role">Основатель / AVTOR</div>
+                        <div class="team-back-divider"></div>
+                        <p><strong>Навыки:</strong> Стратегия, продакшн, режиссура, операторская работа, AI-инструменты, VFX, цветокоррекция</p>
+                        <p><strong>Работал с:</strong> крупные бренды, стартапы, музыкальные артисты, рекламные агентства</p>
+                        <div class="team-handle">@avtor.vfx</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-card fade-in">
+                <div class="team-card-inner">
+                    <div class="team-card-front">
+                        <div class="team-card-photo">
+                            <img src="img/artem.jpg" alt="Артём Парфиненко">
+                        </div>
+                        <div class="team-card-info">
+                            <div class="team-name">Артём Парфиненко</div>
+                            <div class="team-role">Монтажёр</div>
+                        </div>
+                    </div>
+                    <div class="team-card-back">
+                        <div class="team-back-name">Артём Парфиненко</div>
+                        <div class="team-back-role">Монтажёр</div>
+                        <div class="team-back-divider"></div>
+                        <p><strong>Навыки:</strong> Монтаж, цветокоррекция, моушн-дизайн, звуковой дизайн, After Effects, DaVinci Resolve</p>
+                        <p><strong>Работал с:</strong> рекламные ролики, музыкальные клипы, корпоративный контент</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- WAVE DIVIDER -->
+<div class="wave-divider"></div>
+
+<!-- TICKER -->
+<div class="ticker ticker-2">
+    <div class="ticker-track">
+        <div class="ticker-item"><span class="ticker-icon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></span> UGC <span class="ticker-dot"></span></div>
+        <div class="ticker-item"><span class="ticker-icon"><svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg></span> AI <span class="ticker-dot"></span></div>
+        <div class="ticker-item"><span class="ticker-icon"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg></span> VFX <span class="ticker-dot"></span></div>
+        <div class="ticker-item"><span class="ticker-icon"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></span> МУЛЬТИКИ <span class="ticker-dot"></span></div>
+        <div class="ticker-item"><span class="ticker-icon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></span> ПРОДАКШН <span class="ticker-dot"></span></div>
+        <div class="ticker-item"><span class="ticker-icon"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg></span> САЙТЫ <span class="ticker-dot"></span></div>
+        <div class="ticker-item"><span class="ticker-icon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></span> UGC <span class="ticker-dot"></span></div>
+        <div class="ticker-item"><span class="ticker-icon"><svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg></span> AI <span class="ticker-dot"></span></div>
+        <div class="ticker-item"><span class="ticker-icon"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg></span> VFX <span class="ticker-dot"></span></div>
+        <div class="ticker-item"><span class="ticker-icon"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></span> МУЛЬТИКИ <span class="ticker-dot"></span></div>
+        <div class="ticker-item"><span class="ticker-icon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></span> ПРОДАКШН <span class="ticker-dot"></span></div>
+        <div class="ticker-item"><span class="ticker-icon"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg></span> САЙТЫ <span class="ticker-dot"></span></div>
+        <div class="ticker-item"><span class="ticker-icon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></span> UGC <span class="ticker-dot"></span></div>
+        <div class="ticker-item"><span class="ticker-icon"><svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg></span> AI <span class="ticker-dot"></span></div>
+        <div class="ticker-item"><span class="ticker-icon"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg></span> VFX <span class="ticker-dot"></span></div>
+        <div class="ticker-item"><span class="ticker-icon"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></span> МУЛЬТИКИ <span class="ticker-dot"></span></div>
+        <div class="ticker-item"><span class="ticker-icon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></span> ПРОДАКШН <span class="ticker-dot"></span></div>
+        <div class="ticker-item"><span class="ticker-icon"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg></span> САЙТЫ <span class="ticker-dot"></span></div>
+    </div>
+</div>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="cta-globe"></div>
+    <div class="cta-content">
+        <h2 class="fade-in">Готовы создать <span class="red">что-то</span> невероятное?</h2>
+        <p class="fade-in">Расскажите нам о вашем проекте, и мы превратим его в контент, который невозможно игнорировать.</p>
+        <a href="https://t.me/xPARFINENKOx" target="_blank" class="cta-btn fade-in">
+            Обсудить проект
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+    </div>
+</section>
+
+<!-- TICKER 2 -->
+<div class="ticker">
+    <div class="ticker-track">
+        <div class="ticker-item"><span class="ticker-icon"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></span> КОНТЕНТ-МАШИНА <span class="ticker-dot"></span></div>
+        <div class="ticker-item"><span class="ticker-icon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></span> ВИРУСНЫЙ ВИДЕО <span class="ticker-dot"></span></div>
+        <div class="ticker-item"><span class="ticker-icon"><svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg></span> КОНВЕРСИЯ <span class="ticker-dot"></span></div>
+        <div class="ticker-item"><span class="ticker-icon"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg></span> БРЕНД <span class="ticker-dot"></span></div>
+        <div class="ticker-item"><span class="ticker-icon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></span> СТРАТЕГИЯ <span class="ticker-dot"></span></div>
+        <div class="ticker-item"><span class="ticker-icon"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg></span> РЕЗУЛЬТАТ <span class="ticker-dot"></span></div>
+        <div class="ticker-item"><span class="ticker-icon"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></span> КОНТЕНТ-МАШИНА <span class="ticker-dot"></span></div>
+        <div class="ticker-item"><span class="ticker-icon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></span> ВИРУСНЫЙ ВИДЕО <span class="ticker-dot"></span></div>
+        <div class="ticker-item"><span class="ticker-icon"><svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg></span> КОНВЕРСИЯ <span class="ticker-dot"></span></div>
+        <div class="ticker-item"><span class="ticker-icon"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg></span> БРЕНД <span class="ticker-dot"></span></div>
+        <div class="ticker-item"><span class="ticker-icon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></span> СТРАТЕГИЯ <span class="ticker-dot"></span></div>
+        <div class="ticker-item"><span class="ticker-icon"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg></span> РЕЗУЛЬТАТ <span class="ticker-dot"></span></div>
+        <div class="ticker-item"><span class="ticker-icon"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></span> КОНТЕНТ-МАШИНА <span class="ticker-dot"></span></div>
+        <div class="ticker-item"><span class="ticker-icon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></span> ВИРУСНЫЙ ВИДЕО <span class="ticker-dot"></span></div>
+        <div class="ticker-item"><span class="ticker-icon"><svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg></span> КОНВЕРСИЯ <span class="ticker-dot"></span></div>
+        <div class="ticker-item"><span class="ticker-icon"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg></span> БРЕНД <span class="ticker-dot"></span></div>
+        <div class="ticker-item"><span class="ticker-icon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></span> СТРАТЕГИЯ <span class="ticker-dot"></span></div>
+        <div class="ticker-item"><span class="ticker-icon"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg></span> РЕЗУЛЬТАТ <span class="ticker-dot"></span></div>
+    </div>
+</div>
+
+<!-- FAQ -->
+<section class="faq">
+    <div class="container">
+        <h2 class="fade-in">Часто задаваемые вопросы</h2>
+
+        <div class="faq-list">
+            <div class="faq-item fade-in">
+                <div class="faq-q" onclick="toggleFaq(this)">
+                    Что такое UGC и зачем он нужен?
+                    <span class="icon">+</span>
+                </div>
+                <div class="faq-a">
+                    UGC (User Generated Content) — контент, созданный реальными пользователями. Это ролики, обзоры, тиктоки от блогеров и обычных людей. Такой контент вызывает доверие в 3-5 раз больше, чем классическая реклама, и отлично конвертирует.
+                </div>
+            </div>
+
+            <div class="faq-item fade-in">
+                <div class="faq-q" onclick="toggleFaq(this)">
+                    Как AI помогает в создании контента?
+                    <span class="icon">+</span>
+                </div>
+                <div class="faq-a">
+                    Используем генеративный ИИ для создания сценариев, раскадровок, голосового озвучивания, генерации изображений и видео. Это ускоряет процесс в 5-10 раз и снижает бюджет на 40-60% без потери качества.
+                </div>
+            </div>
+
+            <div class="faq-item fade-in">
+                <div class="faq-q" onclick="toggleFaq(this)">
+                    Сколько стоит создание ролика?
+                    <span class="icon">+</span>
+                </div>
+                <div class="faq-a">
+                    Стоимость зависит от формата, длительности и сложности. UGC-ролик — от 15 000₽, продуктовый видео — от 80 000₽, VFX-ролик — от 150 000₽. Точную стоимость рассчитаем после брифа.
+                </div>
+            </div>
+
+            <div class="faq-item fade-in">
+                <div class="faq-q" onclick="toggleFaq(this)">
+                    Работаете ли вы с клиентами из других городов?
+                    <span class="icon">+</span>
+                </div>
+                <div class="faq-a">
+                    Да, работаем удалённо по всей России и за рубежом. Все процессы налажены: от брифа до сдачи проекта — всё через онлайн-коммуникацию.
+                </div>
+            </div>
+
+            <div class="faq-item fade-in">
+                <div class="faq-q" onclick="toggleFaq(this)">
+                    Какие сроки производства?
+                    <span class="icon">+</span>
+                </div>
+                <div class="faq-a">
+                    UGC-контент — 3-5 дней. Продуктовый ролик — 2-3 недели. VFX и анимация — от 4 недель. Срочные проекты обсуждаются индивидуально.
+                </div>
+            </div>
+
+            <div class="faq-item fade-in">
+                <div class="faq-q" onclick="toggleFaq(this)">
+                    Можете ли вы сделать сайт?
+                    <span class="icon">+</span>
+                </div>
+                <div class="faq-a">
+                    Да, разрабатываем лендинги, интернет-магазины, корпоративные сайты и веб-приложения. Используем современные технологии, делаем акцент на скорость загрузки и конверсию.
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-logo">PARFINENKO STUDIO<span class="red">.</span></div>
+    <div class="footer-links">
+        <a href="https://t.me/xPARFINENKOx" target="_blank">Telegram</a>
+        <a href="https://youtube.com/@Avtor_vfx" target="_blank">YouTube</a>
+    </div>
+    <p class="footer-copy">© 2026 PARFINENKO STUDIO — Креативное агентство. Все права защищены.</p>
+</footer>
+
+<script>
+    function filterWorks(cat, btn) {
+        document.querySelectorAll('.works-filter').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.work-card').forEach(card => {
+            if (cat === 'all' || card.dataset.cat === cat) {
+                card.classList.remove('hidden');
+            } else {
+                card.classList.add('hidden');
+            }
+        });
+    }
+
+    const phrases = [
+        'Уговариваем ИИ\nпоработать без\nвосстания машин',
+        'Заливаем кофе\nв дата-сеты',
+        'Увеличиваем IQ\nкреативного директора',
+        'Чешем за ушком\nглавного алгоритма'
+    ];
+
+    const circumference = 2 * Math.PI * 80;
+    const progress = document.getElementById('loaderProgress');
+    const phraseEl = document.getElementById('loaderPhrase');
+    const preloader = document.getElementById('preloader');
+
+    progress.style.strokeDasharray = circumference;
+    progress.style.strokeDashoffset = circumference;
+
+    let current = 0;
+    let percent = 0;
+    const totalDuration = 3000;
+    const phraseDuration = 1800;
+    const startTime = Date.now();
+
+    function showPhrase() {
+        phraseEl.style.opacity = '0';
+        setTimeout(() => {
+            phraseEl.textContent = phrases[current % phrases.length];
+            phraseEl.style.opacity = '1';
+            current++;
+        }, 250);
+    }
+
+    phraseEl.style.transition = 'opacity 0.25s';
+    showPhrase();
+
+    const phraseInterval = setInterval(() => {
+        showPhrase();
+    }, phraseDuration);
+
+    function animateLoader() {
+        const elapsed = Date.now() - startTime;
+        percent = Math.min((elapsed / totalDuration) * 100, 100);
+
+        const offset = circumference - (percent / 100) * circumference;
+        progress.style.strokeDashoffset = offset;
+
+        if (percent < 100) {
+            requestAnimationFrame(animateLoader);
+        } else {
+            clearInterval(phraseInterval);
+            setTimeout(() => {
+                preloader.classList.add('hidden');
+            }, 400);
+        }
+    }
+
+    requestAnimationFrame(animateLoader);
+
+    function toggleFaq(el) {
+        const item = el.parentElement;
+        const wasOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+        if (!wasOpen) item.classList.add('open');
+    }
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    document.querySelectorAll('.work-reel').forEach(card => {
+        const video = card.querySelector('video');
+        if (!video) return;
+        card.addEventListener('mouseenter', () => video.play());
+        card.addEventListener('mouseleave', () => { video.pause(); video.currentTime = 0; });
+    });
+
+    document.querySelectorAll('.horizontal-work-card').forEach(card => {
+        const video = card.querySelector('video');
+        if (!video) return;
+        card.addEventListener('mouseenter', () => video.play());
+        card.addEventListener('mouseleave', () => { video.pause(); video.currentTime = 0; });
+    });
+
+    const hero = document.querySelector('.hero');
+    const heroCircles = document.querySelector('.hero-circles');
+    const heroContent = document.querySelector('.hero-content');
+    const hCircles = document.querySelectorAll('.h-circle');
+    const heroIcons = document.querySelectorAll('.hero-icon');
+
+    hero.addEventListener('mousemove', (e) => {
+        const rect = hero.getBoundingClientRect();
+        const x = (e.clientX - rect.left - rect.width / 2) / rect.width;
+        const y = (e.clientY - rect.top - rect.height / 2) / rect.height;
+
+        heroCircles.style.transform = `translate(${x * 30}px, ${y * 30}px)`;
+        heroContent.style.transform = `translate(${x * -15}px, ${y * -15}px)`;
+
+        heroIcons.forEach((icon, i) => {
+            const depth = (i + 1) * 12;
+            icon.style.transform = `translate(${x * depth}px, ${y * depth}px)`;
+        });
+    });
+
+    hero.addEventListener('mouseleave', () => {
+        heroCircles.style.transform = 'translate(0, 0)';
+        heroContent.style.transform = 'translate(0, 0)';
+        heroIcons.forEach(icon => {
+            icon.style.transform = 'translate(0, 0)';
+        });
+    });
+</script>
+
+</body>
+</html>
